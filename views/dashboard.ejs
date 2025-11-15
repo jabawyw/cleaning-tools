@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - اختيار السيرفر</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(0,255,255,0.2), transparent 45%),
+                        radial-gradient(circle at 20% 20%, rgba(255,0,152,0.25), transparent 50%),
+                        linear-gradient(135deg, #050511, #0f172a 55%, #050511);
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            color: #e2e8f0;
+        }
+        .hero-card {
+            position: relative;
+            border-radius: 30px;
+            padding: 50px 40px;
+            background: linear-gradient(145deg, rgba(12,16,42,0.95), rgba(23,37,84,0.9));
+            border: 1px solid rgba(99,102,241,0.3);
+            box-shadow: 0 35px 80px rgba(8,12,30,0.9);
+            overflow: hidden;
+        }
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            inset: -30% 10% auto auto;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(14,165,233,0.35), transparent 60%);
+            filter: blur(20px);
+        }
+        .hero-card h1 {
+            font-weight: 800;
+            background: linear-gradient(45deg, #7c3aed, #06b6d4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .guild-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .guild-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 22px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(2,6,23,0.8);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .guild-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(99,102,241,0.55);
+            box-shadow: 0 35px 70px rgba(6,11,30,0.95);
+        }
+        .guild-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 25px rgba(99,102,241,0.35);
+            object-fit: cover;
+        }
+        .btn-neon {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 26px;
+            background: linear-gradient(135deg, #7c3aed, #4c1d95);
+            box-shadow: 0 12px 30px rgba(124,58,237,0.35);
+            color: #fff;
+            font-weight: 600;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-neon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(124,58,237,0.45);
+        }
+        .btn-outline-light {
+            border-radius: 12px;
+            padding: 10px 22px;
+            border-width: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-xxl-10">
+                <div class="hero-card mb-5 text-center text-lg-start">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="display-5 mb-3">اختر السيرفر</h1>
+                            <p class="text-white-50 fs-5 mb-4">اختر السيرفر الذي تريد التحكم به، وابدأ الإدارة عبر الواجهة النيون الأسطورية.</p>
+                            <div class="d-flex gap-3 flex-wrap">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-primary bg-opacity-25 text-white-75">⚡ جاهز</span>
+                                    <small class="text-white-50">جميع الخوادم</small>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-info bg-opacity-25 text-white-75">🛡️ حماية</span>
+                                    <small class="text-white-50">تحكم كامل</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                            <a href="https://discord.com/oauth2/authorize?client_id=<%= client.user.id %>&permissions=8&scope=bot" target="_blank" class="btn-neon">
+                                <i class="fas fa-plus me-2"></i>إضافة البوت لسيرفر
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <% if (guilds.length === 0) { %>
+                    <div class="text-center">
+                        <div class="card guild-card p-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h4>لا توجد سيرفرات متاحة</h4>
+                            <p class="text-muted">تأكد من أن البوت موجود في سيرفرك وأن لديك صلاحيات الإدارة</p>
+                            <a href="https://discord.com/oauth2/authorize?client_id=<%= client.user.id %>&permissions=8&scope=bot" 
+                               class="btn-neon" target="_blank">
+                                <i class="fas fa-plus me-2"></i>إضافة البوت لسيرفر
+                            </a>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <div class="guild-grid">
+                        <% guilds.forEach(guild => { %>
+                            <div>
+                                <div class="guild-card h-100">
+                                    <% if (guild.icon) { %>
+                                        <img src="https://cdn.discordapp.com/icons/<%= guild.id %>/<%= guild.icon %>.png" 
+                                             class="guild-icon mb-3" alt="<%= guild.name %>">
+                                    <% } else { %>
+                                        <div class="guild-icon mx-auto mb-3 bg-gradient d-flex align-items-center justify-content-center text-white fw-bold" style="background: linear-gradient(135deg,#7c3aed,#4c1d95);">
+                                            <%= guild.name.charAt(0).toUpperCase() %>
+                                        </div>
+                                    <% } %>
+                                    <h5 class="mb-1"><%= guild.name %></h5>
+                                    <p class="text-white-50 small mb-3">ID: <%= guild.id %></p>
+                                    <a href="/guild/<%= guild.id %>" class="btn-neon w-100">
+                                        <i class="fas fa-cog me-2"></i>إدارة السيرفر
+                                    </a>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } %>
+
+                <div class="text-center mt-4">
+                    <a href="/" class="btn btn-outline-light">
+                        <i class="fas fa-home me-2"></i>العودة للرئيسية
+                    </a>
+                    <a href="/logout" class="btn btn-outline-light ms-3">
+                        <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
